@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Anaokulu Matematik Oyunu</title><style>body{font-family:Arial,sans-serif;background-color:#f2f2f2;text-align:center;margin-top:50px}.game-box{background:#fff;padding:30px;width:400px;margin:auto;border-radius:10px}h1{color:#333}.question{font-size:28px;margin:20px 0}input{font-size:20px;width:100px;text-align:center}button{font-size:18px;padding:8px 20px;margin-top:15px;cursor:pointer}.lives{font-size:18px;margin-top:10px}.message{margin-top:15px;font-size:18px}</style></head><body><div class="game-box"><h1>Matematik Oyunu</h1><div class="lives">Can:<span id="lives">3</span></div><div class="question" id="question"></div><input type="number" id="answer"><br><button onclick="checkAnswer()">Kontrol Et</button><div class="message" id="message"></div></div><script>let lives = 3;
+    let correctAnswer = 0;
+
+    function generateQuestion() {
+        const operations = ["+", "-", "*", "/"];
+        const op = operations[Math.floor(Math.random() * operations.length)];
+        let a, b;
+
+        if (op === "+") {
+            a = random(1, 10);
+            b = random(1, 10);
+            correctAnswer = a + b;
+        }
+        else if (op === "-") {
+            a = random(1, 10);
+            b = random(1, a);
+            correctAnswer = a - b;
+        }
+        else if (op === "*") {
+            a = random(1, 5);
+            b = random(1, 5);
+            correctAnswer = a * b;
+        }
+        else {
+            b = random(1, 5);
+            correctAnswer = random(1, 5);
+            a = b * correctAnswer;
+        }
+
+        document.getElementById("question").innerText =
+            a + " " + op + " " + b + " = ?";
+        document.getElementById("answer").value = "";
+    }
+
+    function checkAnswer() {
+        const userAnswer = Number(document.getElementById("answer").value);
+
+        if (userAnswer === correctAnswer) {
+            document.getElementById("message").innerText = "Doğru";
+            generateQuestion();
+        } else {
+            lives--;
+            document.getElementById("lives").innerText = lives;
+            document.getElementById("message").innerText = "Yanlış";
+
+            if (lives === 0) {
+                alert("Canlar bitti. Oyun yeniden başlıyor.");
+                resetGame();
+            }
+        }
+    }
+
+    function resetGame() {
+        lives = 3;
+        document.getElementById("lives").innerText = lives;
+        document.getElementById("message").innerText = "";
+        generateQuestion();
+    }
+
+    function random(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    generateQuestion();</script>
